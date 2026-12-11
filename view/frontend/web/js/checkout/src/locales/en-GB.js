@@ -48,7 +48,7 @@ export default {
     crossSellsTitle: 'You may also like these items...',
     freeShippingAvailable: 'Your order qualifies for FREE Delivery!',
     couponCodeTitle: 'Spend',
-    couponCodeTitleBottom: 'for',
+    couponCodeTitleBottom: 'more for',
     couponCodeTitleFreeShipping: 'FREE Delivery!',
     couponCode: {
       placeholder: 'Enter promotional code',
