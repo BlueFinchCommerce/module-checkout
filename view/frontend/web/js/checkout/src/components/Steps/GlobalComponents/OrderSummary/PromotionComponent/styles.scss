@@ -54,11 +54,10 @@
         }
       }
       &.no-shipping {
-        div {
+        > div {
+          margin-right: 0;
           flex-wrap: wrap;
-          p {
-            padding-right: 5px;
-          }
+          column-gap: 5px;
         }
       }
     }
@@ -197,12 +196,6 @@ div.dropdown.promo-dropdown.crosssells-dropdown {
     &.promotion-trigger {
       order: var(--promo-triggers-order, 0);
       margin: var(--indent__s) 0 var(--indent__xs);
-
-      .promo-title {
-        div {
-          margin: 0 var(--indent__s) 0 0;
-        }
-      }
     }
   }
 
