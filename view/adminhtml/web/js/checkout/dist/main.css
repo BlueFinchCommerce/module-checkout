@@ -217,10 +217,6 @@ button .text-loading {
   background-color: var(--button-secondary__text-placeholder-bg);
   background-image: linear-gradient(to left, var(--button-secondary__text-placeholder-bg) 0%, var(--button-secondary__text-placeholder-bg-gradient) 50%, var(--button-secondary__text-placeholder-bg) 100%);
 }
-.button--tertiary .text-loading {
-  background-color: var(--text-placeholder__bg-color-tertiary);
-  background-image: linear-gradient(to left, var(--text-placeholder__bg-color-tertiary) 0%, var(--text-placeholder__bg-color-tertiary-gradient) 50%, var(--text-placeholder__bg-color-tertiary) 100%);
-}
 .adyen-payment__title + .text-loading {
   min-height: 500px;
 }
@@ -1101,23 +1097,6 @@ button .text-loading {
 .button--secondary:disabled {
   background-color: var(--button-secondary__background-color-disabled, var(--button-secondary__background-color));
   border-width: var(--button-secondary__border-weight);
-}
-.button--tertiary {
-  color: var(--button-tertiary-text-color);
-  background-color: var(--button-tertiary-background-color);
-  border-color: var(--button-tertiary-border-color);
-  box-shadow: var(--button-tertiary-border-box-shadow);
-}
-.button--tertiary:hover {
-  color: var(--button-tertiary-text-color-hover);
-  background-color: var(--button-tertiary-background-color-hover);
-  border-color: var(--button-tertiary-border-color-hover);
-}
-.button--tertiary:focus {
-  background-color: var(--button-tertiary-background-color-focus);
-}
-.button--tertiary:disabled {
-  background-color: var(--button-tertiary-background-color-disabled, var(--button-tertiary-background-color));
 }
 .button--tab {
   color: var(--button__tab-font-color);
@@ -3483,20 +3462,6 @@ div.dropdown.coupon-dropdown .field .success[data-v-71c72d78] {
   --button-secondary__border-weight-focus: var(--button__border);
   --button-secondary__text-placeholder-bg: var(--button-secondary__background-color);
   --button-secondary__text-placeholder-bg-gradient: var(--button-secondary__border-color-hover);
-  /*
-  --button-tertiary-text-color: var(--text__color);
-  --button-tertiary-background-color: var(--color__primary-grey6);
-  --button-tertiary-border-color: var(--color__primary-grey6);
-  --button-tertiary-border-box-shadow: var(--button__box-shadow);
-
-  --button-tertiary-text-color-hover: var(--text__color);
-  --button-tertiary-background-color-hover: var(--color__primary-grey6);
-  --button-tertiary-background-color-focus: var(--color__primary-grey6);
-  --button-tertiary-border-color-hover: var(--color__primary-grey6);
-
-  --text-placeholder__bg-color-tertiary: var(--button-tertiary-background-color);
-  --text-placeholder__bg-color-tertiary-gradient: var(--button-tertiary-background-color-hover);
-  */
   --button-blank__border: none;
   --button__tab-font-color: var(--button-primary__font-color);
   --button__tab-background-color: var(--button-primary__background-color);
@@ -4180,23 +4145,6 @@ div.dropdown.coupon-dropdown .field .success[data-v-71c72d78] {
 .button--secondary:disabled {
   background-color: var(--button-secondary__background-color-disabled, var(--button-secondary__background-color));
   border-width: var(--button-secondary__border-weight);
-}
-.button--tertiary {
-  color: var(--button-tertiary-text-color);
-  background-color: var(--button-tertiary-background-color);
-  border-color: var(--button-tertiary-border-color);
-  box-shadow: var(--button-tertiary-border-box-shadow);
-}
-.button--tertiary:hover {
-  color: var(--button-tertiary-text-color-hover);
-  background-color: var(--button-tertiary-background-color-hover);
-  border-color: var(--button-tertiary-border-color-hover);
-}
-.button--tertiary:focus {
-  background-color: var(--button-tertiary-background-color-focus);
-}
-.button--tertiary:disabled {
-  background-color: var(--button-tertiary-background-color-disabled, var(--button-tertiary-background-color));
 }
 .button--tab {
   color: var(--button__tab-font-color);
@@ -6891,23 +6839,6 @@ body.no-scrollable {
   background-color: var(--button-secondary__background-color-disabled, var(--button-secondary__background-color));
   border-width: var(--button-secondary__border-weight);
 }
-.button--tertiary {
-  color: var(--button-tertiary-text-color);
-  background-color: var(--button-tertiary-background-color);
-  border-color: var(--button-tertiary-border-color);
-  box-shadow: var(--button-tertiary-border-box-shadow);
-}
-.button--tertiary:hover {
-  color: var(--button-tertiary-text-color-hover);
-  background-color: var(--button-tertiary-background-color-hover);
-  border-color: var(--button-tertiary-border-color-hover);
-}
-.button--tertiary:focus {
-  background-color: var(--button-tertiary-background-color-focus);
-}
-.button--tertiary:disabled {
-  background-color: var(--button-tertiary-background-color-disabled, var(--button-tertiary-background-color));
-}
 .button--tab {
   color: var(--button__tab-font-color);
   background-color: var(--button__tab-background-color);
@@ -8549,23 +8480,6 @@ body.no-scrollable {
 .button--secondary:disabled {
   background-color: var(--button-secondary__background-color-disabled, var(--button-secondary__background-color));
   border-width: var(--button-secondary__border-weight);
-}
-.button--tertiary {
-  color: var(--button-tertiary-text-color);
-  background-color: var(--button-tertiary-background-color);
-  border-color: var(--button-tertiary-border-color);
-  box-shadow: var(--button-tertiary-border-box-shadow);
-}
-.button--tertiary:hover {
-  color: var(--button-tertiary-text-color-hover);
-  background-color: var(--button-tertiary-background-color-hover);
-  border-color: var(--button-tertiary-border-color-hover);
-}
-.button--tertiary:focus {
-  background-color: var(--button-tertiary-background-color-focus);
-}
-.button--tertiary:disabled {
-  background-color: var(--button-tertiary-background-color-disabled, var(--button-tertiary-background-color));
 }
 .button--tab {
   color: var(--button__tab-font-color);
