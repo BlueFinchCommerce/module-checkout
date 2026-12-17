@@ -91,7 +91,7 @@
         <TextField
           v-else-if="!hasAnyShippingMethod"
           class="checkout-shipping-methods__error"
-          :text="$t('errorMessages.noShippingMethods')"
+          :text="noShippingMethodsMessage"
           :data-cy="'no-shipping-methods-text'"
         />
         <span
@@ -129,6 +129,7 @@ import useStepsStore from '@/stores/StepsStore';
 
 // Helpers
 import formatPrice from '@/helpers/payment/formatPrice';
+import getShippingMethodsRecoveryMessage from '@/helpers/shipping/getShippingMethodsRecoveryMessage';
 
 // Components
 import ErrorMessage from '@/components/Core/ContentComponents/Messages/ErrorMessage/ErrorMessage.vue';
@@ -177,6 +178,7 @@ export default {
       shippingStepTextId: 'bluefinch-checkout-shippingstep-text',
       proceedToPayText: '',
       proceedToPayTextId: 'bluefinch-checkout-proceedtopay-text',
+      noShippingMethodsText: '',
     };
   },
   computed: {
@@ -193,6 +195,12 @@ export default {
       const hasAdditional = Array.isArray(this.additionalShippingMethods) && this.additionalShippingMethods.length > 0;
       return hasCore || hasAdditional;
     },
+    noShippingMethodsMessage() {
+      return getShippingMethodsRecoveryMessage(
+        this.noShippingMethodsText,
+        this.$t('errorMessages.noShippingMethods'),
+      );
+    },
   },
   async created() {
     if (!this.locale) {
@@ -204,6 +212,7 @@ export default {
     this.shippingMethodAdditionalContainers = Object.keys(shippingMethodAdditionalContainers());
     this.shippingStepText = window.bluefinchCheckout?.[this.shippingStepTextId] || this.$t('shippingStep.stepTitle');
     this.proceedToPayText = window.bluefinchCheckout?.[this.proceedToPayTextId] || this.$t('shippingStep.proceedToPay');
+    this.noShippingMethodsText = window.bluefinchCheckout?.noShippingMethodsMessage || '';
   },
   methods: {
     ...mapActions(useShippingMethodsStore, [

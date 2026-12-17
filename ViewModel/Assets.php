@@ -31,6 +31,8 @@ class Assets implements ArgumentInterface
     private const CUSTOM_WORDING_VALUES_PATH = 'bluefinch_checkout/general/checkout_designer/custom_wording';
     /** @var string */
     private const LOGO_PATH = 'bluefinch_checkout/general/checkout_designer/bluefinch_checkout_logo';
+    /** @var string */
+    private const NO_SHIPPING_METHODS_MESSAGE_PATH = 'bluefinch_checkout/general/no_shipping_methods_message';
 
     /** @var array */
     private $assetFilesByType = [];
@@ -283,6 +285,26 @@ class Assets implements ArgumentInterface
         );
 
         return $customWording ?? '';
+    }
+
+    /**
+     * Returns the configured message displayed when no shipping methods are available.
+     *
+     * @param string $scopeType
+     * @param int|string|null $scopeCode
+     * @return string
+     */
+    public function getNoShippingMethodsMessage(
+        string $scopeType = ScopeInterface::SCOPE_STORE,
+        mixed $scopeCode = null
+    ): string {
+        $message = $this->scopeConfig->getValue(
+            self::NO_SHIPPING_METHODS_MESSAGE_PATH,
+            $scopeType,
+            $scopeCode
+        );
+
+        return $message ?? '';
     }
 
     /**
