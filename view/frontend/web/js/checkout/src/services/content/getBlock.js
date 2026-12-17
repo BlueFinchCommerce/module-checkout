@@ -1,7 +1,26 @@
-import axios from 'axios';
-import getBaseRestUrl from '@/helpers/storeConfigs/getBaseRestUrl';
+import graphQlRequest from '@/services/graphQlRequest';
 
-export default (blockId) => (
-  axios.get(`${getBaseRestUrl()}/cmsBlock/${blockId}`)
-    .then((response) => response.data)
-);
+const query = `
+  query BlueFinchCheckoutGetCmsBlock($identifiers: [String]!) {
+    cmsBlocks(identifiers: $identifiers) {
+      items {
+        identifier
+        title
+        content
+      }
+    }
+  }
+`;
+
+export default (blockId) => graphQlRequest(query, { identifiers: [blockId] })
+  .then((response) => {
+    const unexpectedError = response.errors?.find(
+      (error) => error.extensions?.category !== 'graphql-no-such-entity',
+    );
+
+    if (unexpectedError) {
+      throw new Error(unexpectedError.message);
+    }
+
+    return response.data?.cmsBlocks?.items?.find(Boolean) ?? {};
+  });

@@ -41,10 +41,6 @@ export default {
       type: Boolean,
       default: false,
     },
-    tertiary: {
-      type: Boolean,
-      default: false,
-    },
     tab: {
       type: Boolean,
       default: false,
@@ -77,7 +73,6 @@ export default {
         button: true,
         'button--primary': reactiveProps.primary,
         'button--secondary': reactiveProps.secondary,
-        'button--tertiary': reactiveProps.tertiary,
         'button--tab': reactiveProps.tab,
         [`button--${reactiveProps.size || 'medium'}`]: true,
       })),
