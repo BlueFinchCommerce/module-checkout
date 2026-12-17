@@ -93,27 +93,6 @@
     }
   }
 
-  &--tertiary {
-    color: var(--button-tertiary-text-color);
-    background-color: var(--button-tertiary-background-color);
-    border-color: var(--button-tertiary-border-color);
-    box-shadow: var(--button-tertiary-border-box-shadow);
-
-    &:hover {
-      color: var(--button-tertiary-text-color-hover);
-      background-color: var(--button-tertiary-background-color-hover);
-      border-color: var(--button-tertiary-border-color-hover);
-    }
-
-    &:focus {
-      background-color: var(--button-tertiary-background-color-focus);
-    }
-
-    &:disabled {
-      background-color: var(--button-tertiary-background-color-disabled, var(--button-tertiary-background-color));
-    }
-  }
-
   &--tab {
     color: var(--button__tab-font-color);
     background-color: var(--button__tab-background-color);
