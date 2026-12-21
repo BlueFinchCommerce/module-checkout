@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace BlueFinch\Checkout\Model\Resolver\CartItem;
 
+use Magento\Bundle\Model\Product\Price as BundlePrice;
 use Magento\Catalog\Model\Product;
+use Magento\Catalog\Pricing\Price\BasePrice;
 use Magento\Catalog\Pricing\Price\FinalPrice;
 use Magento\Catalog\Pricing\Price\RegularPrice;
 use Magento\Catalog\Pricing\Price\SpecialPrice;
 use Magento\Framework\GraphQl\Config\Element\Field;
 use Magento\Framework\GraphQl\Query\ResolverInterface;
 use Magento\Framework\GraphQl\Schema\Type\ResolveInfo;
+use Magento\Framework\Pricing\PriceCurrencyInterface;
 use Magento\Quote\Model\Quote\Item as QuoteItem;
 use Magento\Quote\Model\Quote\Item\Option as QuoteItemOption;
 use Magento\Tax\Api\Data\QuoteDetailsInterfaceFactory;
@@ -29,7 +32,8 @@ class RegularRowTotals implements ResolverInterface
         private readonly TaxCalculationInterface $taxCalculation,
         private readonly QuoteDetailsInterfaceFactory $quoteDetailsFactory,
         private readonly QuoteDetailsItemInterfaceFactory $quoteDetailsItemFactory,
-        private readonly TaxClassKeyInterfaceFactory $taxClassKeyFactory
+        private readonly TaxClassKeyInterfaceFactory $taxClassKeyFactory,
+        private readonly PriceCurrencyInterface $priceCurrency
     ) {
     }
 
@@ -66,7 +70,10 @@ class RegularRowTotals implements ResolverInterface
         }
 
         $regularPrice = (float) $priceInfo->getPrice(RegularPrice::PRICE_CODE)->getValue();
-        $finalPrice = (float) $priceInfo->getPrice(FinalPrice::PRICE_CODE)->getValue();
+        $priceModel = $product->getPriceModel();
+        // Bundle final prices already include selections, while bundle special prices only describe the base.
+        $basePriceCode = $priceModel instanceof BundlePrice ? BasePrice::PRICE_CODE : FinalPrice::PRICE_CODE;
+        $finalPrice = (float) $priceInfo->getPrice($basePriceCode)->getValue();
         if ((float) $specialPrice >= $regularPrice || abs((float) $specialPrice - $finalPrice) >= 0.0001) {
             return null;
         }
@@ -74,6 +81,9 @@ class RegularRowTotals implements ResolverInterface
         $optionAdjustment = $this->getOptionPriceAdjustment($quoteProduct, $regularPrice, $finalPrice);
         if ($product !== $quoteProduct) {
             $optionAdjustment += $this->getOptionPriceAdjustment($product, $regularPrice, $finalPrice);
+        }
+        if ($priceModel instanceof BundlePrice && (int) $product->getPriceType() === BundlePrice::PRICE_TYPE_FIXED) {
+            $optionAdjustment += $this->getBundleSelectionAdjustment($item, $product, $priceModel);
         }
 
         // Use the same unit price input as quote tax collection so it retains its original tax basis.
@@ -118,6 +128,31 @@ class RegularRowTotals implements ResolverInterface
     }
 
     /**
+     * Reprice the actual bundle selections with Magento's bundle price model.
+     *
+     * @param QuoteItem $item
+     * @param Product $product
+     * @param BundlePrice $priceModel
+     * @return float
+     */
+    private function getBundleSelectionAdjustment(QuoteItem $item, Product $product, BundlePrice $priceModel): float
+    {
+        $quantity = $item->getQty();
+        $saleSelectionPrice = $priceModel->getTotalBundleItemsPrice($product, $quantity);
+        $regularBundle = clone $product;
+        $regularBundle->setSpecialPrice(null);
+        $regularBundle->setTierPrice([]);
+        $regularSelectionPrice = $priceModel->getTotalBundleItemsPrice($regularBundle, $quantity);
+        $quote = $item->getQuote();
+
+        return $this->priceCurrency->convert(
+            $regularSelectionPrice - $saleSelectionPrice,
+            $quote->getStore(),
+            $quote->getQuoteCurrencyCode()
+        );
+    }
+
+    /**
      * Calculate regular row totals with the cart's address, customer, and store tax context.
      *
      * @param QuoteItem $item
@@ -129,19 +164,20 @@ class RegularRowTotals implements ResolverInterface
     {
         $quote = $item->getQuote();
         $storeId = (int) $quote->getStoreId();
-        $itemCode = 'regular';
-        $taxItem = $this->quoteDetailsItemFactory->create()
-            ->setCode($itemCode)
-            ->setType(CommonTaxCollector::ITEM_TYPE_PRODUCT)
-            ->setQuantity($item->getQty())
-            ->setTaxClassKey(
-                $this->taxClassKeyFactory->create()
-                    ->setType(TaxClassKeyInterface::TYPE_ID)
-                    ->setValue($quoteProduct->getTaxClassId())
-            )
-            ->setIsTaxIncluded($this->taxConfig->priceIncludesTax($storeId))
+        // Give Magento's tax collector a copy so the live quote keeps its sale price.
+        $regularItem = clone $item;
+        $regularItem->setQuote($quote)
+            ->setData('product', clone $quoteProduct)
             ->setDiscountAmount(0.0)
-            ->setUnitPrice($regularUnitPrice);
+            ->setOriginalPrice($regularUnitPrice)
+            ->setCalculationPrice($regularUnitPrice)
+            ->setTaxCalculationPrice($regularUnitPrice);
+        $taxItem = $this->taxCollector->mapItem(
+            $this->quoteDetailsItemFactory,
+            $regularItem,
+            $this->taxConfig->priceIncludesTax($storeId),
+            false
+        );
 
         $quoteDetails = $this->quoteDetailsFactory->create()
             ->setCustomerId($quote->getCustomerId())
@@ -153,7 +189,7 @@ class RegularRowTotals implements ResolverInterface
             ->setItems([$taxItem]);
         $this->taxCollector->populateAddressData($quoteDetails, $item->getAddress());
 
-        $taxItemDetails = $this->taxCalculation->calculateTax($quoteDetails, $storeId)->getItems()[$itemCode];
+        $taxItemDetails = $this->taxCalculation->calculateTax($quoteDetails, $storeId)->getItems()[$taxItem->getCode()];
 
         return [
             'excluding_tax' => $taxItemDetails->getRowTotal(),
