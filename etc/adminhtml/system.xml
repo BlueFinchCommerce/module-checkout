@@ -10,10 +10,10 @@
             <label>Checkout</label>
             <tab>bluefinch</tab>
             <resource>BlueFinch_Checkout::config</resource>
-            <group id="general" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
-                <comment>
-                    <![CDATA[Version: 1.4.0<br>BlueFinch Checkout Provided By <a href="http://bluefinchcommerce.com/" target="_blank">BlueFinch Commerce</a>]]>
-                </comment>
+            <group id="header" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                <frontend_model>BlueFinch\Checkout\Block\Adminhtml\System\Config\Header</frontend_model>
+            </group>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>General</label>
                 <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
                     <label>Enable Module</label>

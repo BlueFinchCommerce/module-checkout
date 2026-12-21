@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+use BlueFinch\Checkout\Block\Adminhtml\System\Config\Header;
+use Magento\Framework\Escaper;
+
+/**
+ * @var Header $block
+ * @var Escaper $escaper
+ */
+?>
+<div class="bluefinch-checkout-overview">
+    <div class="bluefinch-checkout-header">
+        <figure>
+            <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('BlueFinch_Checkout::images/logo-admin.svg')) ?>"
+                 alt="<?= $escaper->escapeHtmlAttr(__("BlueFinch Logo")) ?>"
+                 height="33"
+                 width="200"
+                 loading="lazy">
+        </figure>
+        <div>
+            <div>
+                <?= $escaper->escapeHtml(__('Version: %1', '1.4.0')) ?>
+            </div>
+            <div>
+                <?= $escaper->escapeHtml(__('BlueFinch Checkout Provided By')) ?>
+                <a href="https://bluefinchcommerce.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    BlueFinch Commerce
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
