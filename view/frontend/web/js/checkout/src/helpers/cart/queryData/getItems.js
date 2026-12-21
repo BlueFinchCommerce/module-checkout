@@ -83,6 +83,10 @@ export default async () => {
         row_total_including_tax {
           value
         }
+        regular_row_totals {
+          excluding_tax
+          including_tax
+        }
       }
       product {
         name
