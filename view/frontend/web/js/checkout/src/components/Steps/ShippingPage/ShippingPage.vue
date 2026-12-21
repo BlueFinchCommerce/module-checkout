@@ -11,7 +11,6 @@
 import { mapActions, mapState } from 'pinia';
 import useCartStore from '@/stores/CartStore';
 import useConfigStore from '@/stores/ConfigStores/ConfigStore';
-import useShippingMethodsStore from '@/stores/ShippingMethodsStore';
 import useGtmStore from '@/stores/ConfigStores/GtmStore';
 import useLoadingStore from '@/stores/LoadingStore';
 
@@ -41,11 +40,10 @@ export default {
   async created() {
     await this.getInitialConfig();
     await this.getCart();
-    this.isCartLoaded = true;
     this.setLoadingState(true);
     await functionExtension('onShippingMethodMounted', [this.cart]);
 
-    this.setDefaultShippingMethod();
+    this.isCartLoaded = true;
     this.setLoadingState(false);
     this.trackStep({
       step: 2,
@@ -55,7 +53,6 @@ export default {
   methods: {
     ...mapActions(useCartStore, ['getCart']),
     ...mapActions(useConfigStore, ['getInitialConfig']),
-    ...mapActions(useShippingMethodsStore, ['setDefaultShippingMethod']),
     ...mapActions(useGtmStore, ['trackStep']),
     ...mapActions(useLoadingStore, ['setLoadingState']),
   },

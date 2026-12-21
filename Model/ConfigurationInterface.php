@@ -17,6 +17,9 @@ interface ConfigurationInterface
     /** @var string */
     public const VUE_CHECKOUT_ENABLE_VITE_WATCH_MODE = 'bluefinch_checkout/general/enable_local_developer_vite_watch_mode';
     /** @var string */
+    public const AUTO_ADVANCE_SINGLE_SHIPPING_METHOD_XML_PATH =
+        'bluefinch_checkout/general/auto_advance_single_shipping_method';
+    /** @var string */
     public const RECAPTCHA_FRONTEND_SUCCESS_XML_PATH = 'recaptcha_frontend/type_for/customer_create_success';
     /** @var string */
     public const VUE_CHECKOUT_FONT_XML_PATH = 'bluefinch_checkout/general/checkout_designer/font_upload';
@@ -76,4 +79,16 @@ interface ConfigurationInterface
      * @return bool
      */
     public function getIsDeveloperViteWatchModeEnabled(string $scopeType = ScopeInterface::SCOPE_STORE, ?string $scopeCode = null): bool;
+
+    /**
+     * Is single shipping method auto-advance enabled
+     *
+     * @param string $scopeType
+     * @param string|null $scopeCode
+     * @return bool
+     */
+    public function getIsAutoAdvanceSingleShippingMethodEnabled(
+        string $scopeType = ScopeInterface::SCOPE_STORE,
+        ?string $scopeCode = null
+    ): bool;
 }

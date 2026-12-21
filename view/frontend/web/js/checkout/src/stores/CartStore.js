@@ -190,7 +190,7 @@ export default defineStore('cartStore', {
 
       if (cart.shipping_addresses?.length) {
         customerStore.setAddressToStore(cart.shipping_addresses[0], 'shipping');
-        shippingMethodsStore.setShippingDataFromCartData(cart);
+        await shippingMethodsStore.setShippingDataFromCartData(cart);
       }
 
       if (cart.available_payment_methods?.length) {
