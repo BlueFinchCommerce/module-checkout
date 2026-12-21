@@ -43,15 +43,24 @@
               <div
                 v-for="price in itemPrices(item)"
                 :key="price.taxMode"
-                class="product-item-price-row"
               >
                 <Price
-                  :value="price.value"
-                  :data-cy="dataCy
-                    ? `product-price-${price.taxMode}-${dataCy}`
-                    : `product-price-${price.taxMode}`"
+                  v-if="price.regularValue != null"
+                  :value="price.regularValue"
+                  class="product-item-price-regular"
                 />
-                <span class="product-item-price-tax-label">{{ price.label }}</span>
+                <div
+                  class="product-item-price-row"
+                  :class="{ 'product-item-price-row--sale': price.regularValue != null }"
+                >
+                  <Price
+                    :value="price.value"
+                    :data-cy="dataCy
+                      ? `product-price-${price.taxMode}-${dataCy}`
+                      : `product-price-${price.taxMode}`"
+                  />
+                  <span class="product-item-price-tax-label">{{ price.label }}</span>
+                </div>
               </div>
             </template>
             <Price
@@ -171,22 +180,25 @@ export default {
     itemPrices(item) {
       const excludingTax = item.prices?.row_total?.value;
       const includingTax = item.prices?.row_total_including_tax?.value;
+      const regularTotals = item.prices?.regular_row_totals;
       const displayMode = Number(this.taxCartDisplayPrice);
       const prices = [];
-
-      if ((displayMode === 1 || displayMode === 3) && excludingTax !== undefined) {
-        prices.push({
-          label: this.$t('orderSummary.priceTitleExcl'),
-          taxMode: 'excluding-tax',
-          value: excludingTax,
-        });
-      }
 
       if ((displayMode === 2 || displayMode === 3) && includingTax !== undefined) {
         prices.push({
           label: this.$t('orderSummary.priceTitleIncl'),
           taxMode: 'including-tax',
           value: includingTax,
+          regularValue: regularTotals?.including_tax,
+        });
+      }
+
+      if ((displayMode === 1 || displayMode === 3) && excludingTax !== undefined) {
+        prices.push({
+          label: this.$t('orderSummary.priceTitleExcl'),
+          taxMode: 'excluding-tax',
+          value: excludingTax,
+          regularValue: regularTotals?.excluding_tax,
         });
       }
 
@@ -195,6 +207,9 @@ export default {
           label: this.$t('orderSummary.priceTitleIncl'),
           taxMode: 'including-tax',
           value: includingTax ?? excludingTax,
+          regularValue: includingTax === undefined
+            ? regularTotals?.excluding_tax
+            : regularTotals?.including_tax,
         });
       }
 
@@ -210,6 +225,22 @@ export default {
   display: flex;
   align-items: baseline;
   gap: var(--indent__xs);
+}
+
+.product-item-price-regular {
+  color: #000;
+  line-height: 20px;
+  text-align: right;
+  text-decoration: line-through;
+}
+
+.product-item-price-row--sale {
+  justify-content: flex-end;
+  line-height: 20px;
+
+  p {
+    color: var(--color-red-700, oklch(50.5% .213 27.518));
+  }
 }
 
 .product-item-price-tax-label {

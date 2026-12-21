@@ -170,6 +170,17 @@ enum ValidationRuleEnum @doc(description: "List of validation rule names applied
     IS_REQUIRED
 }
 
+type CartItemPrices {
+    regular_row_totals: CartItemRegularRowTotals
+        @resolver(class: "\\BlueFinch\\Checkout\\Model\\Resolver\\CartItem\\RegularRowTotals")
+        @doc(description: "The regular row totals for an item with an active catalog special price.")
+}
+
+type CartItemRegularRowTotals {
+    excluding_tax: Float! @doc(description: "The regular row total excluding tax.")
+    including_tax: Float! @doc(description: "The regular row total including tax.")
+}
+
 type Mutation {
     setAddressesOnCart(input: SetAddressesOnCartInput @doc(description: "An input object defining shipping and billing addresses to be assigned to the cart")): SetShippingAddressesOnCartOutput @resolver(class: "\\BlueFinch\\Checkout\\Model\\Resolver\\SetAddressesOnCart") @doc(description: "Set one or more addresses on a specific cart.")
 }
