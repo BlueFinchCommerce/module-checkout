@@ -12,12 +12,16 @@ import setShippingMethodDataLayer from '@/helpers/dataLayer/setShippingMethodDat
 import setShippingMethodOnCart from '@/services/addresses/setShippingMethodOnCart';
 import setAddressesOnCart from '@/services/addresses/setAddressesOnCart';
 
+const pendingShippingInfoRequests = new Map();
+let shippingInfoRequestQueue = Promise.resolve();
+
 export default defineStore('shippingMethodsStore', {
   state: () => ({
     shippingErrorMessage: '',
     shippingMethods: [],
     selectedMethod: {},
     cache: {},
+    isSubmittingShippingInfo: false,
     isClickAndCollect: false,
     clickAndCollectLocation: {},
   }),
@@ -48,17 +52,25 @@ export default defineStore('shippingMethodsStore', {
       const availableMethods = cartStore.cart.shipping_addresses?.[0]?.available_shipping_methods || [];
       const filteredMethods = availableMethods.filter(({ available, isVisible }) => available && isVisible);
 
+      /* eslint-disable camelcase */
       const {
         method_code: methodCode,
       } = cartStore.cart.shipping_addresses?.[0]?.selected_shipping_method || {};
 
-      // Check if we have shipping methods but not one selected.
-      /* eslint-disable  camelcase */
-      if (filteredMethods?.length && (!methodCode
-        || !filteredMethods.some(({ method_code }) => methodCode === method_code))) {
-        const shippingMethod = filteredMethods[0];
-        this.submitShippingInfo(shippingMethod.carrier_code, shippingMethod.method_code);
+      if (!filteredMethods.length) {
+        return false;
       }
+
+      if (methodCode
+        && filteredMethods.some(({ method_code }) => methodCode === method_code)) {
+        return true;
+      }
+
+      // Check if we have shipping methods but not one selected.
+      const shippingMethod = filteredMethods[0];
+      const result = this.submitShippingInfo(shippingMethod.carrier_code, shippingMethod.method_code);
+      /* eslint-enable camelcase */
+      return result;
     },
 
     selectShippingMethod(item) {
@@ -85,7 +97,7 @@ export default defineStore('shippingMethodsStore', {
       this.clearSubmitShippingInfoCache();
     },
 
-    setShippingDataFromCartData(data) {
+    async setShippingDataFromCartData(data) {
       this.setData({
         shippingErrorMessage: null,
       });
@@ -100,9 +112,9 @@ export default defineStore('shippingMethodsStore', {
       if (!data.shipping_addresses?.[0]?.selected_shipping_method) {
         const stepsStore = useStepsStore();
         if (stepsStore.paymentActive) {
-          stepsStore.goToShipping();
+          await stepsStore.goToShipping();
         } else if (stepsStore.shippingActive) {
-          this.setDefaultShippingMethod();
+          await this.setDefaultShippingMethod();
         }
       }
     },
@@ -115,7 +127,7 @@ export default defineStore('shippingMethodsStore', {
       setLoadingState(true);
       try {
         const response = await setAddressesOnCart(customerStore.selected.shipping, customerStore.selected.billing);
-        cartStore.handleCartData(response.cart);
+        await cartStore.handleCartData(response.cart);
         cartStore.clearCaches(['getCart']);
         return response;
       } finally {
@@ -123,10 +135,40 @@ export default defineStore('shippingMethodsStore', {
       }
     },
 
-    async submitShippingInfo(carrierCode, methodCode) {
-      const { setLoadingState } = useLoadingStore();
-      setLoadingState(true);
+    submitShippingInfo(carrierCode, methodCode) {
+      const requestKey = `${carrierCode}:${methodCode}`;
+      if (pendingShippingInfoRequests.has(requestKey)) {
+        return pendingShippingInfoRequests.get(requestKey);
+      }
 
+      const { setLoadingState } = useLoadingStore();
+      if (!pendingShippingInfoRequests.size) {
+        this.setData({
+          isSubmittingShippingInfo: true,
+        });
+        setLoadingState(true);
+      }
+
+      const request = shippingInfoRequestQueue
+        .catch(() => false)
+        .then(() => this.processShippingInfoRequest(carrierCode, methodCode))
+        .finally(() => {
+          pendingShippingInfoRequests.delete(requestKey);
+          if (!pendingShippingInfoRequests.size) {
+            this.setData({
+              isSubmittingShippingInfo: false,
+            });
+            setLoadingState(false);
+          }
+        });
+
+      pendingShippingInfoRequests.set(requestKey, request);
+      shippingInfoRequestQueue = request;
+
+      return request;
+    },
+
+    async processShippingInfoRequest(carrierCode, methodCode) {
       this.setData({
         shippingErrorMessage: null,
       });
@@ -135,19 +177,19 @@ export default defineStore('shippingMethodsStore', {
         const cart = await setShippingMethodOnCart(carrierCode, methodCode);
 
         const cartStore = useCartStore();
-        cartStore.handleCartData(cart);
+        await cartStore.handleCartData(cart);
 
         // Allow custom behaviour after setting the shipping information.
         await afterSubmittingShippingInformation();
 
         // Track this event.
         setShippingMethodDataLayer(carrierCode, methodCode);
+        return true;
       } catch (error) {
         this.setData({
           shippingErrorMessage: error.message,
         });
-      } finally {
-        setLoadingState(false);
+        return false;
       }
     },
 

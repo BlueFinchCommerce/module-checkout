@@ -308,6 +308,16 @@ class Assets implements ArgumentInterface
     }
 
     /**
+     * Return whether checkout should skip a single shipping method choice.
+     *
+     * @return bool
+     */
+    public function getIsAutoAdvanceSingleShippingMethodEnabled(): bool
+    {
+        return $this->configuration->getIsAutoAdvanceSingleShippingMethodEnabled();
+    }
+
+    /**
      * Returns the media URL for the custom logo is it exists in configuration.
      *
      * @param string $scopeType

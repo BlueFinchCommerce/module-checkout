@@ -18,6 +18,9 @@ $fontUrl = $assetViewModel->getFontUrl();
 $fontCdnUrl = $assetViewModel->getFontCdnUrl();
 $customWordings = $assetViewModel->getCustomWording();
 $noShippingMethodsMessage = $assetViewModel->getNoShippingMethodsMessage();
+$autoAdvanceSingleShippingMethod = $assetViewModel->getIsAutoAdvanceSingleShippingMethodEnabled()
+    ? 'true'
+    : 'false';
 $fontFamily = $assetViewModel->getFontFamily();
 
 ?>
@@ -30,6 +33,7 @@ $fontFamily = $assetViewModel->getFontFamily();
     window.bluefinchCheckout.staticPath = "{$escaper->escapeJs($assetViewModel->getDistViewFileUrl('BlueFinch_Checkout::js/checkout/dist/'))}";
     window.bluefinchCheckout.logo = "{$escaper->escapeJs($logo)}";
     window.bluefinchCheckout.noShippingMethodsMessage = "{$escaper->escapeJs($noShippingMethodsMessage)}";
+    window.bluefinchCheckout.autoAdvanceSingleShippingMethod = {$autoAdvanceSingleShippingMethod};
     window.bluefinchCheckout.belowEmailFields = window.bluefinchCheckout.belowEmailFields || {};
     window.bluefinchCheckout.paymentMethods = window.bluefinchCheckout.paymentMethods || {};
     window.bluefinchCheckout.shippingMethods = window.bluefinchCheckout.shippingMethods || {};

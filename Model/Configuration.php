@@ -127,6 +127,24 @@ class Configuration implements ConfigurationInterface
     }
 
     /**
+     * Return whether single shipping method auto-advance is enabled
+     *
+     * @param string $scopeType
+     * @param string|null $scopeCode
+     * @return bool
+     */
+    public function getIsAutoAdvanceSingleShippingMethodEnabled(
+        string $scopeType = ScopeInterface::SCOPE_STORE,
+        ?string $scopeCode = null
+    ): bool {
+        return $this->scopeConfig->isSetFlag(
+            self::AUTO_ADVANCE_SINGLE_SHIPPING_METHOD_XML_PATH,
+            $scopeType,
+            $scopeCode
+        );
+    }
+
+    /**
      * Return available CC types
      *
      * @return array

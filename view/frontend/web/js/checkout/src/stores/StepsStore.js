@@ -8,6 +8,7 @@ export default defineStore('stepsStore', {
     yourDetailsActive: true,
     shippingActive: false,
     paymentActive: false,
+    autoAdvanceSingleShippingMethodAllowed: true,
   }),
   actions: {
     setData(data) {
@@ -27,12 +28,19 @@ export default defineStore('stepsStore', {
         yourDetailsActive: true,
         shippingActive: false,
         paymentActive: false,
+        autoAdvanceSingleShippingMethodAllowed: true,
       });
       this.$router.push('/');
     },
     async goToShipping() {
       // If all products within the cart do not require shipping then whenever this is called go directly to payment.
       const { cart } = useCartStore();
+      const isReturningFromPayment = this.paymentActive;
+      if (isReturningFromPayment) {
+        this.setData({
+          autoAdvanceSingleShippingMethodAllowed: false,
+        });
+      }
       await functionExtension('onSetShippingStep');
       if (!cart.is_virtual) {
         this.setData({

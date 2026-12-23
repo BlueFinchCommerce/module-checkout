@@ -103,6 +103,21 @@ Example:
     window.bluefinchCheckout.belowShippingMethods.newComponent = "<?= $escaper->escapeJs($block->getViewFileUrl('ModuleNamespace_ModuleName::js/checkout/dist/components/NewComponent/NewComponent.min.js')) ?>";
 </script>
 ```
+
+Shipping method extensions disable single-method auto-advance by default because the checkout
+cannot infer how many selectable methods they render. To make an extension countable, register
+an object containing its component URL and `methodCount`. For example, a content-only extension
+that does not add a selectable shipping method can opt out of the count with `methodCount: 0`:
+
+```html
+<script>
+    window.bluefinchCheckout.shippingMethods.deliveryMessage = {
+        component: "<?= $escaper->escapeJs($block->getViewFileUrl('ModuleNamespace_ModuleName::js/checkout/dist/components/DeliveryMessage.min.js')) ?>",
+        methodCount: 0
+    };
+</script>
+```
+
 To render your component locally, see [local workflow](../.github/CONTRIBUTING.md#local-workflow).
 
 ## How to create callback functions

@@ -130,6 +130,7 @@ import useStepsStore from '@/stores/StepsStore';
 // Helpers
 import formatPrice from '@/helpers/payment/formatPrice';
 import getShippingMethodsRecoveryMessage from '@/helpers/shipping/getShippingMethodsRecoveryMessage';
+import getAutoAdvanceShippingMethod from '@/helpers/shipping/getAutoAdvanceShippingMethod';
 
 // Components
 import ErrorMessage from '@/components/Core/ContentComponents/Messages/ErrorMessage/ErrorMessage.vue';
@@ -179,12 +180,14 @@ export default {
       proceedToPayText: '',
       proceedToPayTextId: 'bluefinch-checkout-proceedtopay-text',
       noShippingMethodsText: '',
+      hasAttemptedAutoAdvance: false,
     };
   },
   computed: {
     ...mapState(useCartStore, ['cart', 'getShippingMethods']),
     ...mapState(useConfigStore, ['locale', 'taxCartDisplayShipping', 'ageCheckRequired', 'ageCheckerErrors']),
     ...mapState(useCustomerStore, ['selected']),
+    ...mapState(useStepsStore, ['autoAdvanceSingleShippingMethodAllowed', 'paymentActive']),
     ...mapState(useShippingMethodsStore, [
       'getError',
       'selectedMethod',
@@ -201,6 +204,22 @@ export default {
         this.$t('errorMessages.noShippingMethods'),
       );
     },
+    autoAdvanceShippingMethod() {
+      return getAutoAdvanceShippingMethod(
+        window.bluefinchCheckout?.autoAdvanceSingleShippingMethod === true,
+        this.cart,
+        this.getShippingMethods,
+        Object.values(window.bluefinchCheckout?.shippingMethods || {}),
+      );
+    },
+    canAutoAdvance() {
+      return this.autoAdvanceShippingMethod
+        && this.autoAdvanceSingleShippingMethodAllowed
+        && !this.paymentActive
+        && !(typeof this.ageCheckRequired !== 'undefined'
+          && this.ageCheckRequired
+          && this.ageCheckerErrors);
+    },
   },
   async created() {
     if (!this.locale) {
@@ -213,11 +232,18 @@ export default {
     this.shippingStepText = window.bluefinchCheckout?.[this.shippingStepTextId] || this.$t('shippingStep.stepTitle');
     this.proceedToPayText = window.bluefinchCheckout?.[this.proceedToPayTextId] || this.$t('shippingStep.proceedToPay');
     this.noShippingMethodsText = window.bluefinchCheckout?.noShippingMethodsMessage || '';
+
+    const shippingMethodWasSet = await this.setDefaultShippingMethod();
+    if (shippingMethodWasSet && this.canAutoAdvance && !this.hasAttemptedAutoAdvance) {
+      this.hasAttemptedAutoAdvance = true;
+      this.goToPayment();
+    }
   },
   methods: {
     ...mapActions(useShippingMethodsStore, [
       'submitShippingInfo',
       'selectShippingMethod',
+      'setDefaultShippingMethod',
     ]),
     ...mapActions(useStepsStore, ['goToPayment']),
     ...mapActions(useConfigStore, ['getInitialConfig']),
