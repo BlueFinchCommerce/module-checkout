@@ -1,6 +1,7 @@
 <?xml version="1.0"?>
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
+        <attribute name="class" value="bluefinch-checkout-onepage-success"/>
         <referenceContainer name="content">
             <container name="onepagesuccess.header.container" label="Onepage Success Header" before="-">
                 <referenceBlock name="checkout.success">

@@ -1,11 +1,11 @@
-// styles for order success page
+// styles for BlueFinch checkout order success page
 
 //
 //  Common
 //  _____________________________________________
 
 & when (@media-common = true) {
-  .checkout-onepage-success {
+  .bluefinch-checkout-onepage-success {
     .checkout-success-icon-container {
       text-align: center;
       margin-top: @indent__l;
@@ -215,25 +215,27 @@
 //  _____________________________________________
 
 .media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__m) {
-  .checkout-success-icon-container,
-  .checkout-success-header,
-  .checkout-success-sign-up,
-  .checkout-success-container,
-  .field-recaptcha {
-    max-width: 640px;
-    margin: 0 auto;
-  }
+  .bluefinch-checkout-onepage-success {
+    .checkout-success-icon-container,
+    .checkout-success-header,
+    .checkout-success-sign-up,
+    .checkout-success-container,
+    .field-recaptcha {
+      max-width: 640px;
+      margin: 0 auto;
+    }
 
-  .checkout-success-features-hidden {
-    display: none;
-  }
+    .checkout-success-features-hidden {
+      display: none;
+    }
 
-  .checkout-success-icon-container {
-    margin-top: @indent__l;
-  }
+    .checkout-success-icon-container {
+      margin-top: @indent__l;
+    }
 
-  .checkout-success-container {
-    margin-top: 35px;
+    .checkout-success-container {
+      margin-top: 35px;
+    }
   }
 }
 
@@ -242,7 +244,7 @@
 //  _____________________________________________
 
 .media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__l) {
-  .checkout-onepage-success {
+  .bluefinch-checkout-onepage-success {
     .checkout-success-icon-container {
       margin-top: 100px;
     }
