@@ -115,6 +115,15 @@
     ]]></comment>
                     </field>
                 </group>
+                <group id="enhanced_success_page" translate="label comment" type="text" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enhanced Success Page</label>
+                    <comment><![CDATA[<div class="message message-notice notice"><div>Requires BlueFinch Checkout to be enabled. Enhanced order success page includes an order summary and on page account creation.</div></div>]]></comment>
+                    <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Enable Enhanced Success Page</label>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                        <comment><![CDATA[Disable to use Magento's default or a custom order success page.]]></comment>
+                    </field>
+                </group>
                 <group id="loqate" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Loqate</label>
                     <depends>

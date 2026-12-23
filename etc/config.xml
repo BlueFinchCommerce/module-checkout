@@ -10,6 +10,9 @@
                 <adyen>
                     <auth_token></auth_token>
                 </adyen>
+                <enhanced_success_page>
+                    <enabled>1</enabled>
+                </enhanced_success_page>
                 <loqate>
                     <loqate_enabled>0</loqate_enabled>
                     <loqate_api_key></loqate_api_key>
