@@ -88,15 +88,13 @@ For hotfixes from an older tag:
 
 ## Manual module version update for display in Admin
 
-For greater visibility we display the BlueFinch Checkout module version installed on an environment at the top of the configuration panel in the admin area at `Stores - Configuration -> BlueFinch -> Checkout`.
+For greater visibility we display the BlueFinch Checkout module version installed on an environment at the top of the configuration panel in the admin area at `Stores -> Configuration -> BlueFinch -> Checkout`.
 
-This value comes from [etc/adminhtml/system.xml](../etc/adminhtml/system.xml) and needs a manual code change of the text `Version: x.x.x` shown below, for every release:
+This value comes from [view/adminhtml/templates/system/config/header.phtml](../view/adminhtml/templates/system/config/header.phtml) and needs a manual code change of the text `Version: x.x.x` shown below, for every release:
 ```
-<group id="general" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
-    <comment>
-        <![CDATA[Version: x.x.x<br>BlueFinch Checkout Provided By <a href="http://bluefinchcommerce.com/" target="_blank">BlueFinch Commerce</a>]]>
-    </comment>
-</group>
+<div>
+    <?= $escaper->escapeHtml(__('Version: %1', 'x.x.x')) ?>
+</div>
 ```
 
 ## Creating a release and tag
