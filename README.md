@@ -24,7 +24,7 @@ Streamlined Flow - reduced touch points for the user with preselected delivery a
 - **Validation** - positive and negative validation is incorporated into every step to affirm to the user when a field is correctly completed and alert the user when a field has been incorrectly completed or missed.
 - **Cross Sells in checkout** - increase your AOV and ensure the user has not forgotten any ancillary products or can reach a minimum delivery threshold by populating and displaying cross sell products in the checkout.
 - **Optional Progress Bar** - configurable for desktop to highlight to the user where they are in their checkout journey and easily navigate through the stages.
-- **Enhanced Order Success Page** - introducing our enhanced order success page allowing guest users to create an account by simply entering a password and displaying a comprehensive order summary with products, prices and order number information.
+- **Optional Enhanced Order Success Page** - introducing our enhanced order success page allowing guest users to create an account by simply entering a password and displaying a comprehensive order summary with products, prices and order number information. Merchants can disable this feature to retain Magento's default or a custom order success page.
 - **Enhanced Event Tracking** - BlueFinch Checkout comes with enhanced event tracking to allow you to create granular reports within GA4 on how users are interacting with the checkout.
 - **3rd Party Compatibility** - BlueFinch Checkout is compatible with a wide range of third-party partners including Braintree, PayPal Complete Payments,  Loqate, WebShopApps, AFD, Age Checker, Braintree, Adyen and more.
 
