@@ -146,4 +146,22 @@ class Configuration implements ConfigurationInterface
 
         return $ccTypes;
     }
+
+    /**
+     * Return if success page is enabled
+     *
+     * @param string $scopeType
+     * @param string|null $scopeCode
+     * @return bool
+     */
+    public function getIsSuccessPageEnabled(
+        string $scopeType = ScopeInterface::SCOPE_STORE,
+        ?string $scopeCode = null
+    ): bool {
+        return (bool) $this->scopeConfig->getValue(
+            self::ENHANCED_SUCCESS_PAGE_ENABLED_XML_PATH,
+            $scopeType,
+            $scopeCode
+        );
+    }
 }

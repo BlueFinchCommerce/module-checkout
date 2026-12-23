@@ -22,6 +22,8 @@ interface ConfigurationInterface
     public const VUE_CHECKOUT_FONT_XML_PATH = 'bluefinch_checkout/general/checkout_designer/font_upload';
     /** @var string */
     public const VUE_CHECKOUT_FONT_CDN_XML_PATH = 'bluefinch_checkout/general/checkout_designer/font_cdn';
+    /** @var string */
+    public const ENHANCED_SUCCESS_PAGE_ENABLED_XML_PATH = 'bluefinch_checkout/general/enhanced_success_page/enabled';
 
     /**
      * Check if extension is enabled
@@ -76,4 +78,13 @@ interface ConfigurationInterface
      * @return bool
      */
     public function getIsDeveloperViteWatchModeEnabled(string $scopeType = ScopeInterface::SCOPE_STORE, ?string $scopeCode = null): bool;
+
+    /**
+     * Is Enhanced Success Page enabled
+     *
+     * @param string $scopeType
+     * @param string|null $scopeCode
+     * @return bool
+     */
+    public function getIsSuccessPageEnabled(string $scopeType = ScopeInterface::SCOPE_STORE, ?string $scopeCode = null): bool;
 }
